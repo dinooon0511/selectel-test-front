@@ -1,0 +1,41 @@
+<header>
+  <div>
+    Раздел: <strong>{{ currentSection()?.name || '—' }}</strong>
+  </div>
+  <div>
+    Выбрано пунктов: <strong>{{ selectedCount() }}</strong
+    > Общее значение: <strong>{{ totalValue() }}</strong>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <h3>Меню</h3>
+    <ul>
+      @for (section of sections; track section.id) {
+        <li (click)="selectSection(section)" [class.active]="isActive(section)">
+          {{ section.name }}
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <main class="content">
+    @if (currentSection(); as current) {
+      <ul class="items">
+        @for (item of current.items; track item.id) {
+          <li>
+            <label>
+              <input
+                type="checkbox"
+                [checked]="isSelected(item.id)"
+                (change)="toggleItem(item.id)"
+              />
+              {{ item.name }} — Value: {{ item.value }}
+            </label>
+          </li>
+        }
+      </ul>
+    }
+  </main>
+</div>
